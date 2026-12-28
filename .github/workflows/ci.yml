@@ -25,6 +25,12 @@ jobs:
       - name: Build site
         run: yarn build
 
+      - name: Test built bookmarklet and unpacked extension
+        run: |
+          yarn build:extension
+          yarn playwright-core install chromium --no-shell
+          yarn test:browser
+
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main'
