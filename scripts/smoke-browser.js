@@ -40,8 +40,10 @@ try {
 
   await page.goto(base);
   assert.deepEqual(errors, [], 'Hub assets must load from the Pages build');
-  await page.locator('#bookmarklet[href^="javascript:"]').waitFor({ state: 'attached' });
-  const loader = await page.locator('#bookmarklet').getAttribute('href');
+  const link = page.locator('#bookmarklet[href^="javascript:"]');
+  // Check visibility and pointer access without running the loader on the hub.
+  await link.click({ trial: true });
+  const loader = await link.getAttribute('href');
   assert.match(loader, /^javascript:/);
   await page.goto('https://target.test/');
   async function toggle(inject) {

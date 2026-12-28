@@ -42,8 +42,13 @@ yarn build:extension
 yarn test:browser
 ```
 
+On Linux hosts missing browser libraries, use
+`yarn playwright-core install --with-deps chromium --no-shell` instead of the
+browser-only install above. Installing system packages may require administrator access.
+
 The smoke test serves local files at the production URL through Playwright request
-interception. It runs the generated bookmarklet on a separate origin, then clicks
+interception. It checks that the install link is visible and accepts pointer
+input, runs the generated bookmarklet on a separate origin, then clicks
 the unpacked extension action on a page with `script-src 'none'`. Both paths must
 open and close the annotation UI. To check a Pages archive, pass the directory
 containing its extracted `index.html` to `yarn test:browser`. The extension still
