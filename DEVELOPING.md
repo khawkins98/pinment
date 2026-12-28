@@ -33,6 +33,22 @@ when annotations come from a local bookmarklet. To inspect the local hub, replac
 only the share URL's origin/path with your local `/pinment/` URL; keep `#data=…`
 intact. This tests the local handoff, not the published hub.
 
+## Test the production build in Chromium
+
+```sh
+yarn playwright-core install chromium --no-shell  # once per Playwright version
+yarn build
+yarn build:extension
+yarn test:browser
+```
+
+The smoke test serves local files at the production URL through Playwright request
+interception. It runs the generated bookmarklet on a separate origin, then clicks
+the unpacked extension action on a page with `script-src 'none'`. Both paths must
+open and close the annotation UI. To check a Pages archive, pass the directory
+containing its extracted `index.html` to `yarn test:browser`. The extension still
+comes from `dist/extension/` and must match that archive's bookmarklet.
+
 ## Build the extension
 
 ```sh

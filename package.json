@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:browser": "node scripts/smoke-browser.js",
     "test:watch": "vitest",
     "build:bookmarklet": "node scripts/build-bookmarklet.js",
     "build:extension": "node scripts/build-extension.js"
@@ -26,6 +27,7 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
+    "playwright-core": "1.66.1",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
